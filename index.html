@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Responsive internship board for browsing and applying to internships">
+    <title>Internship Board - Find Your Perfect Internship</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <header role="banner">
+            <div class="header-content">
+                <h1>Internship Board</h1>
+                <p class="subtitle">Find your next opportunity</p>
+            </div>
+        </header>
+
+        <main role="main">
+
+            <section class="filters-section" aria-labelledby="filters-heading">
+                <h2 id="filters-heading" class="sr-only">Filter Internships</h2>
+
+                <!-- SEARCH -->
+                <div class="search-wrapper">
+                    <label for="search-input" class="search-label">
+                        Search internships by title or company:
+                    </label>
+
+                    <div class="search-box">
+                        <input
+                            type="search"
+                            id="search-input"
+                            class="search-input"
+                            placeholder="e.g., Frontend Intern, Data Science..."
+                            autocomplete="off"
+                            aria-describedby="search-help"
+                        >
+
+                        <div
+                            id="search-suggestions"
+                            class="search-suggestions"
+                            role="listbox"
+                            aria-label="Internship suggestions"
+                        ></div>
+                    </div>
+
+                    <p id="search-help" class="helper-text">
+                        Search by title, company, or domain
+                    </p>
+                </div>
+
+                <!-- DOMAIN -->
+                <div class="filter-group">
+                    <label for="domain-filter" class="filter-label">
+                        Filter by domain:
+                    </label>
+
+                    <select id="domain-filter" class="filter-select">
+                        <option value="">All Domains</option>
+                        <option value="Full Stack Development">Full Stack Development</option>
+                        <option value="Frontend Development">Frontend Development</option>
+                        <option value="Backend Development">Backend Development</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Data Analytics">Data Analytics</option>
+                        <option value="UI/UX Design">UI/UX Design</option>
+                        <option value="Cyber Security">Cyber Security</option>
+                    </select>
+                </div>
+
+                <!-- MODE -->
+                <div class="filter-group">
+                    <label for="mode-filter" class="filter-label">
+                        Filter by work mode:
+                    </label>
+
+                    <select id="mode-filter" class="filter-select">
+                        <option value="">All Modes</option>
+                        <option value="Remote">Remote</option>
+                        <option value="On-site">On-site</option>
+                        <option value="Hybrid">Hybrid</option>
+                    </select>
+                </div>
+
+                <!-- CLEAR -->
+                <div class="clear-wrapper">
+                    <button
+                        id="clear-filters"
+                        class="btn-secondary"
+                        type="button"
+                    >
+                        Clear Filters
+                    </button>
+                </div>
+            </section>
+
+            <!-- LOADING -->
+            <div
+                id="loading-state"
+                class="state-container loading-state"
+                aria-live="polite"
+                aria-busy="true"
+            >
+                <div class="spinner"></div>
+                <p>Loading internships...</p>
+            </div>
+
+            <!-- EMPTY -->
+            <div
+                id="empty-state"
+                class="state-container empty-state"
+                hidden
+                aria-live="polite"
+            >
+                <svg class="empty-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor">
+                    <circle cx="32" cy="32" r="30" stroke-width="2"/>
+                    <path d="M20 32L44 32M32 20L32 44"
+                          stroke-width="2"
+                          stroke-linecap="round"/>
+                </svg>
+
+                <h3>No internships found</h3>
+                <p>Try adjusting your search or filters to find more opportunities.</p>
+            </div>
+
+            <!-- ERROR -->
+            <div
+                id="error-state"
+                class="state-container error-state"
+                hidden
+                role="alert"
+                aria-live="assertive"
+            >
+                <svg class="error-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor">
+                    <circle cx="32" cy="32" r="30" stroke-width="2"/>
+                    <path d="M32 20L32 40M32 48L32 50"
+                          stroke-width="2"
+                          stroke-linecap="round"/>
+                </svg>
+
+                <h3>Error loading internships</h3>
+                <p>Something went wrong. Please try again.</p>
+
+                <button id="retry-button" class="btn-primary" type="button">
+                    Retry
+                </button>
+            </div>
+
+            <!-- CARDS -->
+            <section
+                id="internships-list"
+                class="internships-grid"
+                role="region"
+                aria-live="polite"
+                aria-label="List of internships"
+            ></section>
+
+            <!-- PAGINATION -->
+            <div id="pagination" class="pagination" hidden>
+                <button
+                    id="prev-page"
+                    class="btn-secondary"
+                    type="button"
+                >
+                    ← Previous
+                </button>
+
+                <span id="page-info" class="page-info">
+                    Page 1 of 1
+                </span>
+
+                <button
+                    id="next-page"
+                    class="btn-secondary"
+                    type="button"
+                >
+                    Next →
+                </button>
+            </div>
+
+        </main>
+
+        <!-- MODAL -->
+        <dialog
+            id="detail-modal"
+            class="detail-modal"
+            aria-labelledby="modal-title"
+        >
+            <div class="modal-content">
+
+                <button
+                    id="close-modal"
+                    class="close-btn"
+                    type="button"
+                    aria-label="Close dialog"
+                >
+                    ×
+                </button>
+
+                <h2 id="modal-title" class="modal-title">
+                    Internship Details
+                </h2>
+
+                <div id="modal-body" class="modal-body"></div>
+
+                <div class="modal-actions">
+                    <button
+                        id="apply-btn"
+                        class="btn-primary"
+                        type="button"
+                    >
+                        Apply Now
+                    </button>
+
+                    <button
+                        id="close-modal-btn"
+                        class="btn-secondary"
+                        type="button"
+                    >
+                        Close
+                    </button>
+                </div>
+
+            </div>
+        </dialog>
+
+        <footer role="contentinfo">
+            <p>&copy; 2026 Internship Board. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
